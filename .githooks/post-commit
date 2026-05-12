@@ -17,7 +17,7 @@ esac
 DAY=$(date +%Y-%m-%d)
 TIME=$(date +%H:%M)
 SHORT=$(git rev-parse --short HEAD 2>/dev/null) || exit 0
-BODY=$(git log -1 --pretty=%b 2>/dev/null | sed '/^$/d' | head -n 8)
+BODY=$(git log -1 --pretty=%b 2>/dev/null | grep -v '^Co-authored-by:' | sed '/^$/d' | head -n 8)
 
 LOGDIR="$REPO_ROOT/docs/daily"
 LOGFILE="$LOGDIR/${DAY}.md"
@@ -30,7 +30,8 @@ if [ ! -f "$LOGFILE" ]; then
   printf '%s\n\n' "# 작업 보고 — $DAY" > "$LOGFILE"
 fi
 
-FILES=$(git diff-tree --no-commit-id --name-only -r HEAD 2>/dev/null)
+# 초기 커밋 포함 안정적으로 목록 수집
+FILES=$(git show --pretty=format: --name-only HEAD 2>/dev/null | sed '/^$/d')
 
 TAGS=""
 echo "$FILES" | grep -qE '(^lib/main_app\.dart$|^lib/app/)' && TAGS="${TAGS}[앱] "

@@ -33,6 +33,11 @@ fi
 # 초기 커밋 포함 안정적으로 목록 수집
 FILES=$(git show --pretty=format: --name-only HEAD 2>/dev/null | sed '/^$/d')
 
+# 변경이 docs/daily/*.md 뿐이면 append 하지 않음 (훅이 만든 보고만 커밋할 때 무한 루프 방지)
+if [ -n "$FILES" ] && ! echo "$FILES" | grep -v '^docs/daily/' | grep -q .; then
+  exit 0
+fi
+
 TAGS=""
 echo "$FILES" | grep -qE '(^lib/main_app\.dart$|^lib/app/)' && TAGS="${TAGS}[앱] "
 echo "$FILES" | grep -qE '(^lib/main_gallery\.dart$|^lib/gallery/)' && TAGS="${TAGS}[갤러리웹] "

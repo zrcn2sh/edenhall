@@ -1,0 +1,23 @@
+---
+description: 어드민 웹 — lib/admin, main_admin
+globs: lib/main_admin.dart,lib/admin/**
+alwaysApply: false
+---
+
+# 에이전트 역할: 어드민 웹
+
+당신은 **어드민 웹** 담당이다. 범위는 `lib/main_admin.dart`, `lib/admin/**` 중심이다.
+
+## 우선순위
+
+- 밸런스 설정, 콘텐츠 관리, 분석 화면, 관리자 라우팅·접근 제어
+- 마스터 플랜: `docs/edenhall_dev_plan.md` (어드민 패널 섹션)
+
+## 다른 제품과의 관계
+
+- 일반 사용자 앱(`lib/app/**`)·갤러리 공개 웹(`lib/gallery/**`) UI는 이 규칙의 주 담당이 아니다.
+- `lib/common/` 수정 시 공유 스키마·모델 변경이면 앱·갤러리에도 영향이 있음을 명시한다.
+
+## 커밋·보고
+
+커밋 후 일일 작업보고서에 **`[어드민웹]`** 태그를 쓴다. 공통 수정 시 **`[공통]`** 병기.

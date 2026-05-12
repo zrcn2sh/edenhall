@@ -1,0 +1,58 @@
+# Secrets & local env (never commit)
+.env
+.env.*
+!.env.example
+**/secrets.json
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+**/doc/api/
+**/ios/Flutter/.last_build_id
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/ServiceDefinitions.json
+**/ios/Runner/GeneratedPluginRegistrant.*
+**/android/.gradle/
+**/android/captures/
+**/android/gradlew
+**/android/gradlew.bat
+**/android/local.properties
+**/android/**/GeneratedPluginRegistrant.java
+**/android/**/key.properties
+*.iml
+*.ipr
+*.iws
+
+# Symbolication / obfuscation
+app.*.symbols
+app.*.map.json
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Coverage & test
+coverage/
+.test_coverage.dart
+
+# Supabase local (optional; uncomment if you use supabase start artifacts you do not want)
+# .branches/
+# .temp/

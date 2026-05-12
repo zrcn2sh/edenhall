@@ -1,0 +1,23 @@
+---
+description: 갤러리 웹 — lib/gallery, main_gallery
+globs: lib/main_gallery.dart,lib/gallery/**
+alwaysApply: false
+---
+
+# 에이전트 역할: 갤러리 웹
+
+당신은 **갤러리 웹** (`gallery.edenhall.com` 방향) 담당이다. 범위는 `lib/main_gallery.dart`, `lib/gallery/**` 중심이다.
+
+## 우선순위
+
+- 전시 그리드, 요정 상세, 하트·Realtime 연동, 웹 라우팅
+- 마스터 플랜: `docs/edenhall_dev_plan.md` (갤러리 웹 섹션)
+
+## 다른 제품과의 관계
+
+- iOS 앱 전용 플로우(`lib/app/**`)는 담당 범위 밖이다.
+- `lib/common/` 수정 시 웹·앱 공유 영향이 있음을 커밋·일일 보고에 명시한다.
+
+## 커밋·보고
+
+커밋 후 일일 작업보고서에 **`[갤러리웹]`** 태그를 쓴다. 공통 수정 시 **`[공통]`** 병기.

@@ -1,0 +1,73 @@
+#!/usr/bin/env sh
+# 커밋 성공 직후: docs/daily/YYYY-MM-DD.md 에 자동으로 한 블록 추가.
+# 끄기: SKIP_WORKLOG=1 git commit ...  또는 커밋 제목에 [no-worklog] 포함
+
+if [ -n "$SKIP_WORKLOG" ]; then
+  exit 0
+fi
+
+REPO_ROOT=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+cd "$REPO_ROOT" || exit 0
+
+SUBJECT=$(git log -1 --pretty=%s 2>/dev/null) || exit 0
+case "$SUBJECT" in
+  *"[no-worklog]"*) exit 0 ;;
+esac
+
+DAY=$(date +%Y-%m-%d)
+TIME=$(date +%H:%M)
+SHORT=$(git rev-parse --short HEAD 2>/dev/null) || exit 0
+BODY=$(git log -1 --pretty=%b 2>/dev/null | sed '/^$/d' | head -n 8)
+
+LOGDIR="$REPO_ROOT/docs/daily"
+LOGFILE="$LOGDIR/${DAY}.md"
+
+if command -v mkdir >/dev/null 2>&1; then
+  mkdir -p "$LOGDIR" 2>/dev/null || mkdir "$LOGDIR" 2>/dev/null
+fi
+
+if [ ! -f "$LOGFILE" ]; then
+  printf '%s\n\n' "# 작업 보고 — $DAY" > "$LOGFILE"
+fi
+
+FILES=$(git diff-tree --no-commit-id --name-only -r HEAD 2>/dev/null)
+
+TAGS=""
+echo "$FILES" | grep -qE '(^lib/main_app\.dart$|^lib/app/)' && TAGS="${TAGS}[앱] "
+echo "$FILES" | grep -qE '(^lib/main_gallery\.dart$|^lib/gallery/)' && TAGS="${TAGS}[갤러리웹] "
+echo "$FILES" | grep -qE '(^lib/main_admin\.dart$|^lib/admin/)' && TAGS="${TAGS}[어드민웹] "
+echo "$FILES" | grep -qE '(^lib/common/|^pubspec\.yaml$|^pubspec\.lock$|^analysis_options\.yaml$|^assets/)' && TAGS="${TAGS}[공통] "
+echo "$FILES" | grep -qE '(^supabase/|^\.github/|^\.gitlab-ci\.yml$|^Dockerfile)' && TAGS="${TAGS}[백엔드/인프라] "
+echo "$FILES" | grep -qE '(^docs/|^\.cursor/|^\.githooks/)' && TAGS="${TAGS}[문서] "
+
+TAGS=$(printf '%s' "$TAGS" | sed 's/[[:space:]]*$//')
+
+if [ -z "$TAGS" ]; then
+  TAGS="(자동 판별 없음 — 필요 시 수동 태그)"
+fi
+
+if [ -n "$BODY" ]; then
+  SUMMARY=$(printf '%s' "$BODY" | tr '\n' ' ' | sed 's/[[:space:]][[:space:]]*/ /g')
+else
+  SUMMARY="커밋 본문 없음. 제목·변경 파일 기준으로 확인. (상세 요약은 필요 시 수동 보완)"
+fi
+
+{
+  printf '%s ' "### [커밋] ${TIME} \`${SHORT}\`"
+  printf '%s\n' "$SUBJECT"
+  printf '%s\n' "- **요약**: $SUMMARY"
+  printf '%s\n' "- **변경 범위(경로)**:"
+  if [ -n "$FILES" ]; then
+    echo "$FILES" | while IFS= read -r line; do
+      [ -z "$line" ] && continue
+      printf -- '- `%s`\n' "$line"
+    done
+  else
+    printf '%s\n' "- (변경 파일 목록 없음)"
+  fi
+  printf '%s\n' "- **제품 태그**: $TAGS"
+  printf '%s\n' "<!-- auto:post-commit ${SHORT} -->"
+  printf '%s\n' ""
+} >> "$LOGFILE"
+
+exit 0

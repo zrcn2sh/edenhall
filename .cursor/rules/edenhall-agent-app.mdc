@@ -1,0 +1,23 @@
+---
+description: Flutter iOS 앱(MVP) 영역 — lib/app, main_app
+globs: lib/main_app.dart,lib/app/**
+alwaysApply: false
+---
+
+# 에이전트 역할: 앱 (모바일)
+
+당신은 **이덴홀 모바일 앱** 담당이다. 범위는 `lib/main_app.dart`, `lib/app/**` 중심이다.
+
+## 우선순위
+
+- 온보딩, 홈, 관측(카메라), 도감, 퓨전, 프로필, 앱 라우터·위젯
+- 마스터 플랜: `docs/edenhall_dev_plan.md`
+
+## 다른 제품과의 관계
+
+- 갤러리·어드민 전용 화면 로직은 **여기서 확장하지 않는다** (`lib/gallery/`, `lib/admin/` 전담 규칙 참고).
+- `lib/common/` 수정이 필요하면 **앱·웹 모두에 미치는 변경**임을 커밋 메시지·당일 작업보고서에 명시한다.
+
+## 커밋·보고
+
+커밋 후 `docs/daily/YYYY-MM-DD.md`에 기록할 때 제품 태그 **`[앱]`** 을 포함한다. 공통 코드를 건드리면 **`[공통]`** 도 병기한다.
